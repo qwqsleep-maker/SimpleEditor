@@ -1,17 +1,16 @@
 module editor;
 
 import editor_core;
+import editor_files;
 import editor_render;
 import editor_ui;
 import highlight;
 import terminal;
 
 import std.algorithm : canFind, max, min;
-import std.array : Appender, appender, array, join, split;
+import std.array : Appender, appender, array, join;
 import std.conv : to;
-import std.file : exists, readText;
-static import std.file;
-import std.path : absolutePath, baseName, buildNormalizedPath, buildPath, dirName;
+import std.path : baseName, buildPath, dirName;
 import std.range : repeat;
 import std.stdio;
 import std.string : format, indexOf, representation, stripRight;
@@ -75,7 +74,7 @@ final class Editor
 
     private void openFile(string filename)
     {
-        if (!exists(filename))
+        if (!editorFileExists(filename))
         {
             state.filename = filename;
             state.lines = [""];
@@ -84,11 +83,8 @@ final class Editor
             return;
         }
 
-        auto text = readText(filename);
         state.filename = filename;
-        state.lines = splitLines(text);
-        if (state.lines.length == 0)
-            state.lines = [""];
+        state.lines = readEditorFileLines(filename);
         resetView();
         state.dirty = false;
         state.statusMessage = "已打开 " ~ filename;
@@ -394,7 +390,7 @@ final class Editor
 
     private void openDirectoryOverlay()
     {
-        auto directory = absolutePath(std.file.getcwd());
+        auto directory = currentDirectory();
         loadDirectoryOverlay(directory);
     }
 
@@ -404,7 +400,7 @@ final class Editor
         {
             overlay.active = true;
             overlay.kind = "open";
-            overlay.directory = buildNormalizedPath(directory);
+            overlay.directory = normalizedDirectory(directory);
             overlay.entries = buildDirectoryEntries(overlay.directory);
             overlay.offset = 0;
             overlay.pendingOpen = "";
@@ -447,9 +443,9 @@ final class Editor
     private void openSaveAsOverlay()
     {
         auto directory = state.filename.length
-            ? dirName(absolutePath(state.filename))
-            : absolutePath(std.file.getcwd());
-        auto defaultName = state.filename.length ? baseName(state.filename) : "";
+            ? saveAsDirectoryForFile(state.filename)
+            : currentDirectory();
+        auto defaultName = defaultSaveAsName(state.filename);
         loadSaveAsOverlay(directory, defaultName);
     }
 
@@ -459,7 +455,7 @@ final class Editor
         {
             overlay.active = true;
             overlay.kind = "save-as";
-            overlay.directory = buildNormalizedPath(directory);
+            overlay.directory = normalizedDirectory(directory);
             overlay.entries = buildDirectoryEntries(overlay.directory);
             overlay.offset = 0;
             overlay.pendingOpen = "";
@@ -747,7 +743,7 @@ final class Editor
     {
         try
         {
-            std.file.write(filename, state.lines.join("\n"));
+            writeEditorFileLines(filename, state.lines);
             state.filename = filename;
             state.dirty = false;
             quitArmed = false;
