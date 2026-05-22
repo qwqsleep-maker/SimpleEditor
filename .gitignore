@@ -1,0 +1,8 @@
+.dub/
+*.exe
+*.pdb
+*.obj
+docs.json
+__dummy.html
+dedit-render-dump.txt
+random_*.txt

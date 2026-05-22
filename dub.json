@@ -1,0 +1,8 @@
+{
+  "authors": ["Codex"],
+  "copyright": "Copyright © 2026",
+  "description": "A small Windows-first CLI code editor demo written in D.",
+  "license": "MIT",
+  "name": "dedit",
+  "targetType": "executable"
+}

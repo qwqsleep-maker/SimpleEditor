@@ -1,0 +1,19 @@
+{
+  "id": "cpp",
+  "name": "C/C++",
+  "extensions": [".c", ".h", ".cc", ".cpp", ".cxx", ".hpp", ".hh", ".hxx"],
+  "lineComment": "//",
+  "blockCommentStart": "/*",
+  "blockCommentEnd": "*/",
+  "stringDelimiters": ["\"", "'"],
+  "tripleStrings": [],
+  "preprocessorPrefix": "#",
+  "keywords": ["alignas", "alignof", "and", "asm", "auto", "break", "case", "catch", "class", "concept", "const", "constexpr", "consteval", "constinit", "continue", "decltype", "default", "delete", "do", "else", "enum", "explicit", "export", "extern", "false", "final", "for", "friend", "goto", "if", "inline", "mutable", "namespace", "new", "noexcept", "not", "nullptr", "operator", "override", "private", "protected", "public", "requires", "return", "sizeof", "static", "static_assert", "struct", "switch", "template", "this", "thread_local", "throw", "true", "try", "typedef", "typename", "union", "using", "virtual", "volatile", "while"],
+  "types": ["bool", "char", "char8_t", "char16_t", "char32_t", "double", "float", "int", "long", "short", "signed", "unsigned", "void", "wchar_t", "size_t", "std", "string", "vector", "map", "set", "unordered_map", "unique_ptr", "shared_ptr"],
+  "builtins": ["cout", "cin", "cerr", "endl", "printf", "scanf", "malloc", "free", "new", "delete"],
+  "todoWords": ["TODO", "FIXME", "NOTE"],
+  "decoratorPrefix": "",
+  "functionCall": true,
+  "constantPattern": "upper",
+  "macroDefinitionKeywords": ["#define"]
+}

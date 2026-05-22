@@ -1,0 +1,19 @@
+{
+  "id": "python",
+  "name": "Python",
+  "extensions": [".py", ".pyw"],
+  "lineComment": "#",
+  "blockCommentStart": "",
+  "blockCommentEnd": "",
+  "stringDelimiters": ["\"", "'"],
+  "tripleStrings": ["\"\"\"", "'''"],
+  "preprocessorPrefix": "",
+  "keywords": ["False", "None", "True", "and", "as", "assert", "async", "await", "break", "case", "class", "continue", "def", "del", "elif", "else", "except", "finally", "for", "from", "global", "if", "import", "in", "is", "lambda", "match", "nonlocal", "not", "or", "pass", "raise", "return", "try", "while", "with", "yield"],
+  "types": ["bool", "bytes", "complex", "dict", "float", "frozenset", "int", "list", "object", "set", "str", "tuple", "type"],
+  "builtins": ["abs", "all", "any", "enumerate", "filter", "input", "len", "map", "open", "print", "range", "repr", "reversed", "sorted", "sum", "super", "zip"],
+  "todoWords": ["TODO", "FIXME", "NOTE"],
+  "decoratorPrefix": "@",
+  "functionCall": true,
+  "constantPattern": "upper",
+  "macroDefinitionKeywords": []
+}
